@@ -1,0 +1,25 @@
+-- Temporary records and receipts are always rolled back; no permissions change.
+begin;
+do $qa$
+declare owner_id uuid; other_id uuid=gen_random_uuid(); prefix text='qa-notice-'||gen_random_uuid()::text; branch text; supplier text; oc text; notice text; product text; revision bigint; original_revision bigint; response jsonb; request uuid=gen_random_uuid(); n jsonb; o jsonb; changes jsonb; data jsonb; result jsonb;
+begin
+ select id into owner_id from public.perfiles where rol_id='dueno' and activo limit 1;perform set_config('request.jwt.claim.sub',owner_id::text,true);
+ select r.revision into original_revision from public.business_revision r where id;branch=prefix||'-branch';supplier=prefix||'-supplier';oc=prefix||'-oc';notice='nt-oc-'||oc;select codigo into product from public.productos limit 1;if product is null then raise exception 'qa_requires_existing_product';end if;
+ changes=jsonb_build_object('sucursales',jsonb_build_object('upsert',jsonb_build_array(jsonb_build_object('id',branch,'nombre','Sucursal QA avisos','activa',true)),'delete','[]'::jsonb),'proveedores',jsonb_build_object('upsert',jsonb_build_array(jsonb_build_object('id',supplier,'nombre','Proveedor QA avisos','telefono','+5491144445555')),'delete','[]'::jsonb),'ordenes_compra',jsonb_build_object('upsert',jsonb_build_array(jsonb_build_object('id',oc,'numero',990001,'proveedor_id',supplier,'sucursal',branch,'fecha',current_date,'estado','enviada','metadata',jsonb_build_object('pedidoCanal','pedidos'))),'delete','[]'::jsonb),'orden_compra_items',jsonb_build_object('upsert',jsonb_build_array(jsonb_build_object('id',prefix||'-line','orden_compra_id',oc,'codigo',product,'nombre','Artículo QA','cantidad',2,'cantidad_recibida',0,'costo_unitario',100,'metadata',jsonb_build_object('ivaPct',21))),'delete','[]'::jsonb),'notificaciones',jsonb_build_object('upsert',jsonb_build_array(jsonb_build_object('id',notice,'fecha',current_date,'hora','10:00','texto','Hay que pedir Artículo QA × 2 a Proveedor QA','modulo','compras','sucursales',jsonb_build_array(branch),'leido_por',jsonb_build_array(other_id),'metadata',jsonb_build_object('tipo','pedido_proveedor','estadoCompra','pendiente','ocId',oc,'proveedorId',supplier))),'delete','[]'::jsonb));
+ response=public.commit_business_changes(changes,original_revision,request);if public.commit_business_changes(changes,original_revision,request) is distinct from response then raise exception 'notification_retry_not_idempotent';end if;
+ data=public.load_business_data();select value into n from jsonb_array_elements(data->'tables'->'notificaciones') where value->>'id'=notice;if n is null or n->'metadata'->>'ocId'<>oc then raise exception 'notification_not_loaded';end if;
+ n=n||jsonb_build_object('leido_por',(n->'leido_por')||jsonb_build_array(owner_id));select r.revision into revision from public.business_revision r where id;
+ perform public.commit_business_changes(jsonb_build_object('notificaciones',jsonb_build_object('upsert',jsonb_build_array(n),'delete','[]'::jsonb,'expected',jsonb_build_object(notice,(n->>'row_revision')::bigint))),revision,gen_random_uuid());
+ if not (select leido_por @> jsonb_build_array(owner_id,other_id) from public.notificaciones where id=notice) then raise exception 'personal_read_state_lost';end if;
+ select to_jsonb(c) into o from public.ordenes_compra c where id=oc;select to_jsonb(c) into n from public.notificaciones c where id=notice;
+ o=jsonb_set(o,'{metadata}',o->'metadata'||jsonb_build_object('avisoProveedor',jsonb_build_object('confirmado',true,'canal','WhatsApp','contacto','+5491144445555','fecha',to_char(current_date,'DD/MM/YYYY'),'usuario','Usuario QA')));
+ n=jsonb_set(n,'{metadata}',n->'metadata'||jsonb_build_object('estadoCompra','avisado'));
+ select r.revision into revision from public.business_revision r where id;
+ perform public.commit_business_changes(jsonb_build_object('ordenes_compra',jsonb_build_object('upsert',jsonb_build_array(o),'delete','[]'::jsonb),'notificaciones',jsonb_build_object('upsert',jsonb_build_array(n),'delete','[]'::jsonb)),revision,gen_random_uuid());
+ data=public.load_business_data();select value into n from jsonb_array_elements(data->'tables'->'notificaciones') where value->>'id'=notice;select value into o from jsonb_array_elements(data->'tables'->'ordenes_compra') where value->>'id'=oc;
+ if n->'metadata'->>'estadoCompra'<>'avisado' or (o->'metadata'->'avisoProveedor'->>'confirmado')::boolean is distinct from true then raise exception 'supplier_contact_not_saved';end if;
+ result=jsonb_build_object('status','pass','originalRevision',original_revision,'notificationRoundTrip',true,'idempotentRetry',true,'separateReadStatePreserved',true,'supplierContactAndNoticeSavedTogether',true,'temporaryNoticeCount',(select count(*) from public.notificaciones where id=notice),'rollback','explicit rollback follows');perform set_config('qa.purchase_notifications',result::text,false);
+end;
+$qa$;
+select current_setting('qa.purchase_notifications')::jsonb as test_result;
+rollback;

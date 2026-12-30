@@ -1,0 +1,161 @@
+{
+  "branch": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-branch",
+  "status": "pass",
+  "expected": {
+    "total": 39000,
+    "corralon": 14000,
+    "transporte": 25000
+  },
+  "snapshot": {
+    "tables": {
+      "empleados": [
+        {
+          "id": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-employee",
+          "cnrt": null,
+          "orden": 0,
+          "activo": true,
+          "nombre": "Empleado QA",
+          "puesto": "Operario",
+          "licencia": null,
+          "metadata": {},
+          "sucursal": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-branch",
+          "telefono": null,
+          "row_revision": 1
+        },
+        {
+          "id": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-driver",
+          "cnrt": null,
+          "orden": 0,
+          "activo": true,
+          "nombre": "Chofer QA",
+          "puesto": "Chofer",
+          "licencia": null,
+          "metadata": {},
+          "sucursal": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-branch",
+          "telefono": null,
+          "row_revision": 1
+        }
+      ],
+      "sucursales": [
+        {
+          "id": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-branch",
+          "orden": 0,
+          "activa": true,
+          "nombre": "Sucursal QA Nómina",
+          "metadata": {},
+          "telefono": null,
+          "direccion": null,
+          "localidad": null,
+          "row_revision": 1
+        }
+      ],
+      "pagos_chofer": [
+        {
+          "id": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-driver-payment",
+          "neto": 25000,
+          "bruto": 25000,
+          "fecha": "2026-10-15",
+          "orden": 0,
+          "detalle": null,
+          "metadata": {
+            "A": 25000,
+            "B": 0,
+            "C": 0,
+            "ads": 0,
+            "fecha": "15/10/2026",
+            "reint": 0,
+            "usuario": "Dueño QA",
+            "sucursal": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-branch",
+            "medioPago": "Transferencia",
+            "referencia": "TR-QA",
+            "observacion": "",
+            "pagoVersion": 1,
+            "origenFondos": "banco",
+            "registradoEn": "2026-10-15T20:00:00Z",
+            "origenDetalle": "Banco QA · transporte",
+            "empleadoNombre": "Chofer QA"
+          },
+          "adelantos": 0,
+          "modalidad": "Semanal",
+          "empleado_id": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-driver",
+          "row_revision": 1
+        }
+      ],
+      "liquidaciones_sueldo": [
+        {
+          "id": "ps-d3d3f14f4ea668c4e573e1f5482ac1541f38107c2ca7d51da08a7fac5405b2bc",
+          "neto": 14000,
+          "bruto": 15000,
+          "desde": null,
+          "fecha": "2026-10-14",
+          "hasta": null,
+          "orden": 0,
+          "detalle": null,
+          "usuario": "Dueño QA",
+          "jornadas": 0,
+          "metadata": {
+            "fecha": "14/10/2026",
+            "usuario": "Dueño QA",
+            "sucursal": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-branch",
+            "medioPago": "Transferencia",
+            "referencia": "OP-QA",
+            "observacion": "",
+            "pagoVersion": 1,
+            "semanaDesde": "12/10/2026",
+            "semanaHasta": "17/10/2026",
+            "movimientoId": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-expense",
+            "origenFondos": "banco",
+            "registradoEn": "2026-10-15T20:00:00Z",
+            "origenDetalle": "Banco QA · cuenta empresa",
+            "empleadoNombre": "Empleado QA"
+          },
+          "adelantos": 1000,
+          "empleado_id": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-employee",
+          "row_revision": 1,
+          "semana_desde": null,
+          "semana_hasta": null
+        }
+      ],
+      "movimientos_manuales": [
+        {
+          "id": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-expense",
+          "caja": "externa",
+          "hora": "17:00",
+          "tipo": "egreso",
+          "fecha": "2026-10-14",
+          "monto": 14000,
+          "orden": 0,
+          "usuario": "Dueño QA",
+          "metadata": {
+            "fecha": "14/10/2026",
+            "usuario": "Dueño QA",
+            "sucursal": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-branch",
+            "sueldoId": "ps-d3d3f14f4ea668c4e573e1f5482ac1541f38107c2ca7d51da08a7fac5405b2bc",
+            "medioPago": "Transferencia",
+            "empleadoId": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-employee",
+            "referencia": "OP-QA",
+            "observacion": "",
+            "pagoVersion": 1,
+            "semanaDesde": "12/10/2026",
+            "semanaHasta": "17/10/2026",
+            "origenFondos": "banco",
+            "registradoEn": "2026-10-15T20:00:00Z",
+            "origenDetalle": "Banco QA · cuenta empresa",
+            "empleadoNombre": "Empleado QA"
+          },
+          "sucursal": "qa-payroll-7166fd66-b95c-4cea-851c-92e8cd476f35-branch",
+          "categoria": "Sueldos",
+          "descripcion": "Sueldo semanal · Empleado QA",
+          "row_revision": 1
+        }
+      ]
+    },
+    "profiles": [],
+    "revision": 12
+  },
+  "stableId": "ps-d3d3f14f4ea668c4e573e1f5482ac1541f38107c2ca7d51da08a7fac5405b2bc",
+  "revisionBefore": 9,
+  "idempotentRetry": true,
+  "concurrentDuplicateRejected": true,
+  "atomicNegativeExpenseRejected": true
+}

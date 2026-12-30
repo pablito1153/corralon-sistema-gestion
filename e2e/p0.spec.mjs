@@ -1,0 +1,32 @@
+import {test, expect} from '@playwright/test';
+// P0 · R28/R30/R31 en navegador real (Chromium) contra el backend simulado con datos sintéticos.
+test('P0 · control de cierres: ajuste visible en la lista y en el desglose; reclamo de faltante', async ({page}) => {
+  await page.goto('/');
+  await page.getByLabel(/correo|email/i).fill('dueno@aislado.invalid');
+  await page.locator('input[type=password]').fill('qa-local-only');
+  await page.getByRole('button', {name: /ingresar|entrar|iniciar/i}).click();
+  await page.waitForSelector('#content', {timeout: 60000});
+  await page.evaluate(() => document.querySelector('[data-section="cajadiaria"], [data-nav="cajadiaria"]')?.click());
+  await page.getByText('Caja diaria', {exact: false}).first().click();
+  await page.locator('[data-ctab="control"]').click();
+  const fila = page.locator('#content tbody tr').first();
+  await expect(fila).toContainText(/ajustado/i);
+  await page.screenshot({path: 'test-results/p0-control-lista.png'});
+  await page.locator('.cc-controlar').first().click();
+  const aj = page.locator('#cierre-ajustes');
+  await expect(aj).toBeVisible();
+  await expect(aj).toContainText('Se contó mal el sobre');
+  await expect(aj).toContainText('Dueño (simulado)');
+  await expect(aj).toContainText('23/11/2026');
+  await expect(aj).toContainText(/contado corregido/i);
+  await page.screenshot({path: 'test-results/p0-control-desglose.png'});
+  await page.locator('#modal-overlay').getByRole('button', {name: /cancelar|cerrar/i}).first().click();
+  await page.locator('[data-ctab="transferencias"]').click();
+  await page.locator('#trf-filtro').selectOption('acreditada');
+  await page.locator('.trf-resolver').first().click();
+  await page.locator('#trd-res').selectOption('en_reclamo');
+  await page.locator('#trd-motivo').fill('Se reclama el faltante al cliente');
+  await page.screenshot({path: 'test-results/p0-reclamo-form.png'});
+  await page.locator('#trd-ok').click();
+  await expect(page.locator('#toast-wrap')).toContainText(/Diferencia actualizada/);
+});

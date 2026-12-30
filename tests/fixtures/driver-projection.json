@@ -1,0 +1,270 @@
+{
+  "tables": {
+    "cajas": [],
+    "obras": [],
+    "roles": [
+      {
+        "id": "chofer",
+        "nombre": "Chofer",
+        "modulos": [
+          "transporte"
+        ],
+        "sistema": true,
+        "acciones": []
+      }
+    ],
+    "combos": [],
+    "fletes": [
+      {
+        "id": "qa_freight_one",
+        "km": null,
+        "fecha": "2026-10-15",
+        "inicio": null,
+        "litros": 0,
+        "motivo": null,
+        "origen": null,
+        "salida": null,
+        "tramos": [
+          {
+            "km": 150,
+            "inicio": "20:00",
+            "llegada": "02:00"
+          }
+        ],
+        "destino": null,
+        "detalle": "Flete mío QA",
+        "egresos": [],
+        "empresa": null,
+        "ingreso": null,
+        "llegada": null,
+        "metadata": {
+          "marcas": [],
+          "pagoChoferCalculado": 10000
+        },
+        "chofer_id": "qa_driver_one",
+        "pago_chofer": 10000,
+        "vehiculo_id": "qa_truck_one",
+        "row_revision": 1,
+        "pagado_chofer": null
+      }
+    ],
+    "ventas": [],
+    "acopios": [],
+    "cheques": [],
+    "clientes": [],
+    "entregas": [],
+    "unidades": [],
+    "empleados": [
+      {
+        "id": "qa_driver_one",
+        "cnrt": {},
+        "activo": true,
+        "nombre": "Chofer QA uno",
+        "puesto": "Chofer",
+        "licencia": {},
+        "sucursal": "suc_4789eb6e-9a58-4add-b95c-b8aedccaad2f"
+      }
+    ],
+    "productos": [],
+    "vehiculos": [
+      {
+        "id": "qa_truck_one",
+        "tipo": null,
+        "activo": false,
+        "nombre": "Camión QA uno",
+        "dominio": "QA001"
+      }
+    ],
+    "categorias": [],
+    "sucursales": [
+      {
+        "id": "suc_4789eb6e-9a58-4add-b95c-b8aedccaad2f",
+        "activa": true,
+        "nombre": "Ojo de agua"
+      }
+    ],
+    "asistencias": [],
+    "proveedores": [],
+    "venta_items": [],
+    "venta_pagos": [],
+    "acopio_pagos": [],
+    "cierres_caja": [],
+    "pagos_chofer": [
+      {
+        "id": "qa_payment_one",
+        "neto": 10000,
+        "bruto": 10000,
+        "fecha": "2026-10-15",
+        "detalle": {
+          "modo": null,
+          "desde": null,
+          "hasta": null,
+          "items": [
+            {
+              "id": "qa_freight_one",
+              "tipo": "flete",
+              "monto": 10000,
+              "choferId": "qa_driver_one"
+            }
+          ],
+          "version": 1
+        },
+        "metadata": {
+          "A": 10000,
+          "B": null,
+          "C": null,
+          "ads": null,
+          "reint": null,
+          "medioPago": null,
+          "referencia": null,
+          "observacion": null,
+          "empleadoNombre": null
+        },
+        "adelantos": 0,
+        "modalidad": "Semanal",
+        "empleado_id": "qa_driver_one",
+        "row_revision": 1
+      }
+    ],
+    "presupuestos": [],
+    "entrega_items": [],
+    "hojas_reparto": [],
+    "notas_credito": [],
+    "pedidos_venta": [],
+    "zonas_entrega": [],
+    "listas_precios": [],
+    "notificaciones": [],
+    "ordenes_compra": [],
+    "stock_sucursal": [],
+    "adelantos_chofer": [
+      {
+        "id": "qa_advance_one",
+        "fecha": "2026-10-15",
+        "monto": 1000,
+        "descontado": null,
+        "empleado_id": "qa_driver_one",
+        "observacion": null,
+        "row_revision": 1
+      }
+    ],
+    "adelantos_sueldo": [],
+    "caja_movimientos": [],
+    "movimientos_caja": [],
+    "viajes_proveedor": [
+      {
+        "id": "qa_trip_one",
+        "km": 0,
+        "fecha": "2026-10-15",
+        "inicio": null,
+        "litros": 0,
+        "motivo": "Mi viaje QA",
+        "origen": null,
+        "salida": null,
+        "tramos": [],
+        "destino": null,
+        "detalle": null,
+        "egresos": [
+          {
+            "id": "qa_reint",
+            "pu": 500,
+            "abona": "chofer",
+            "fecha": "15/10/2026",
+            "cantidad": 1,
+            "descripcion": "Peaje",
+            "reintegrado": null
+          }
+        ],
+        "empresa": null,
+        "ingreso": null,
+        "llegada": null,
+        "metadata": {
+          "marcas": [],
+          "pagoChoferCalculado": 10000
+        },
+        "chofer_id": "qa_driver_one",
+        "pago_chofer": 10000,
+        "vehiculo_id": "qa_truck_one",
+        "row_revision": 1,
+        "pagado_chofer": null
+      }
+    ],
+    "acopio_materiales": [],
+    "combo_componentes": [],
+    "historial_precios": [],
+    "movimientos_stock": [],
+    "presupuesto_items": [],
+    "intercambios_stock": [],
+    "nota_credito_items": [],
+    "orden_compra_items": [],
+    "pedido_venta_items": [],
+    "pedido_venta_pagos": [],
+    "descuentos_cantidad": [],
+    "trabajos_transporte": [
+      {
+        "id": "qa_internal_one",
+        "km": null,
+        "fecha": "2026-10-15",
+        "inicio": null,
+        "litros": null,
+        "motivo": null,
+        "origen": null,
+        "salida": null,
+        "tramos": [],
+        "destino": null,
+        "detalle": "Interno mío QA",
+        "egresos": [],
+        "empresa": null,
+        "ingreso": null,
+        "llegada": null,
+        "metadata": {
+          "marcas": [
+            {
+              "salida": "02:00",
+              "ingreso": "20:00"
+            }
+          ],
+          "pagoChoferCalculado": 600
+        },
+        "chofer_id": "qa_driver_one",
+        "pago_chofer": 600,
+        "vehiculo_id": "qa_truck_one",
+        "row_revision": 1,
+        "pagado_chofer": null
+      }
+    ],
+    "liquidaciones_sueldo": [],
+    "movimientos_manuales": [],
+    "producto_proveedores": [],
+    "configuracion_empresa": [
+      {
+        "id": "empresa",
+        "empresa": "Empresa QA",
+        "puestos": [],
+        "metadata": {},
+        "telefono": "3856-678614",
+        "transporte": {}
+      }
+    ],
+    "hoja_reparto_entregas": [],
+    "movimientos_proveedor": [],
+    "movimientos_transporte": [],
+    "cuenta_corriente_movimientos": []
+  },
+  "profiles": [
+    {
+      "id": "183a9c2a-b5ac-4351-9f51-2a1d15408bd5",
+      "email": "driver-qa@example.invalid",
+      "activo": true,
+      "nombre": "Chofer QA",
+      "rol_id": "chofer",
+      "chofer_id": "qa_driver_one",
+      "sucursales": [
+        "suc_4789eb6e-9a58-4add-b95c-b8aedccaad2f"
+      ],
+      "todas_sucursales": false
+    }
+  ],
+  "revision": 10,
+  "sequences": {},
+  "updated_at": "2026-10-15T20:42:11.06418+00:00"
+}

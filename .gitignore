@@ -1,0 +1,23 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.cache/
+.playwright-mcp/
+playwright-report/
+test-results/
+*.tsbuildinfo
+claves.txt
+backup-*/
+
+backups/
+.agents/
+.codex/
+.aws/
+.DS_Store
+Thumbs.db
+*.log
+supabase/.temp/
+
+# Lo genera Next.js en cada dev/build
+next-env.d.ts

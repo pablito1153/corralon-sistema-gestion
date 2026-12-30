@@ -1,0 +1,517 @@
+{
+  "status": "pass",
+  "options": {
+    "to": "15/10/2026",
+    "from": "01/10/2026",
+    "branchIds": [
+      "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch"
+    ]
+  },
+  "expected": {
+    "neto": 100000,
+    "cobrado": 50000,
+    "comision": 8000,
+    "ganancia": 55000,
+    "acreditar": 10000,
+    "pendiente": 51000,
+    "reintegros": 10000,
+    "operaciones": 4
+  },
+  "revision": 9,
+  "snapshot": {
+    "tables": {
+      "roles": [
+        {
+          "id": "preventista",
+          "nombre": "Preventista",
+          "modulos": [
+            "inicio",
+            "pos",
+            "inventario",
+            "clientes",
+            "reportes"
+          ],
+          "sistema": false,
+          "acciones": [
+            "verPrecios"
+          ],
+          "metadata": {},
+          "descripcion": "Consulta stock, factura y ve únicamente sus propias ventas y comisiones."
+        }
+      ],
+      "ventas": [
+        {
+          "hora": null,
+          "fecha": "2026-10-10",
+          "total": 41000,
+          "estado": "pendiente_pago",
+          "numero": 1,
+          "vuelto": 0,
+          "encargo": null,
+          "entrega": {
+            "tipo": "envio",
+            "costoEnvio": 1000
+          },
+          "obra_id": null,
+          "metadata": {},
+          "subtotal": 40000,
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "vendedor": "Preventista QA",
+          "condicion": null,
+          "descuento": 0,
+          "modalidad": null,
+          "cliente_id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-client",
+          "medio_pago": null,
+          "cobrado_por": null,
+          "fecha_cobro": null,
+          "vendedor_id": "ddf06987-449d-4b03-89ff-374b8364adbc",
+          "descuento_pct": 0,
+          "observaciones": null
+        },
+        {
+          "hora": null,
+          "fecha": "2026-10-10",
+          "total": 20000,
+          "estado": "pagado",
+          "numero": 2,
+          "vuelto": 0,
+          "encargo": null,
+          "entrega": {
+            "tipo": "retiro"
+          },
+          "obra_id": null,
+          "metadata": {},
+          "subtotal": 20000,
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "vendedor": "Preventista QA",
+          "condicion": null,
+          "descuento": 0,
+          "modalidad": null,
+          "cliente_id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-client",
+          "medio_pago": null,
+          "cobrado_por": null,
+          "fecha_cobro": null,
+          "vendedor_id": "98850356-bc65-4334-b831-0025f8d3b2d4",
+          "descuento_pct": 0,
+          "observaciones": null
+        },
+        {
+          "hora": null,
+          "fecha": "2026-10-11",
+          "total": 20000,
+          "estado": "pagado",
+          "numero": 3,
+          "vuelto": 0,
+          "encargo": null,
+          "entrega": {
+            "tipo": "retiro"
+          },
+          "obra_id": null,
+          "metadata": {},
+          "subtotal": 20000,
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "vendedor": "Cajero QA",
+          "condicion": null,
+          "descuento": 0,
+          "modalidad": null,
+          "cliente_id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-client",
+          "medio_pago": null,
+          "cobrado_por": null,
+          "fecha_cobro": null,
+          "vendedor_id": "99999999-9999-4999-8999-999999999999",
+          "descuento_pct": 0,
+          "observaciones": null
+        }
+      ],
+      "clientes": [
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-client",
+          "dni": null,
+          "email": null,
+          "nombre": "Cliente QA",
+          "zona_id": null,
+          "metadata": {},
+          "telefono": null,
+          "direccion": null,
+          "localidad": null,
+          "ubicacion": null,
+          "limite_credito": 0
+        }
+      ],
+      "productos": [
+        {
+          "usos": null,
+          "costo": 10000,
+          "codigo": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-product",
+          "estado": "activo",
+          "nombre": "Material QA",
+          "unidad": "Unidad",
+          "peso_kg": 0,
+          "metadata": {
+            "ivaPct": 21
+          },
+          "categoria": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a",
+          "destacado": false,
+          "publicado": false,
+          "descripcion": null,
+          "por_encargo": false,
+          "presentacion": null,
+          "stock_minimo": 0,
+          "observaciones": null,
+          "tiempo_entrega": null
+        }
+      ],
+      "sucursales": [
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "activa": true,
+          "nombre": "Sucursal QA",
+          "metadata": {},
+          "telefono": null,
+          "direccion": null,
+          "localidad": null
+        }
+      ],
+      "venta_items": [
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-line1",
+          "costo": 10000,
+          "orden": 0,
+          "codigo": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-product",
+          "nombre": "Material QA",
+          "precio": 20000,
+          "cantidad": 2,
+          "es_combo": false,
+          "metadata": {
+            "ivaPct": 21
+          },
+          "componentes": null,
+          "precio_fijo": false,
+          "venta_numero": 1
+        },
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-line2",
+          "costo": 10000,
+          "orden": 0,
+          "codigo": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-product",
+          "nombre": "Material QA",
+          "precio": 20000,
+          "cantidad": 1,
+          "es_combo": false,
+          "metadata": {
+            "ivaPct": 21
+          },
+          "componentes": null,
+          "precio_fijo": false,
+          "venta_numero": 2
+        },
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-line3",
+          "costo": 10000,
+          "orden": 0,
+          "codigo": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-product",
+          "nombre": "Material QA",
+          "precio": 20000,
+          "cantidad": 1,
+          "es_combo": false,
+          "metadata": {
+            "ivaPct": 21
+          },
+          "componentes": null,
+          "precio_fijo": false,
+          "venta_numero": 3
+        }
+      ],
+      "venta_pagos": [
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-pay11",
+          "cupon": null,
+          "medio": "Efectivo",
+          "monto": 5000,
+          "orden": 0,
+          "cheque": null,
+          "plan_id": null,
+          "recargo": 0,
+          "metadata": {},
+          "referencia": null,
+          "venta_numero": 1
+        },
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-pay2",
+          "cupon": null,
+          "medio": "Efectivo",
+          "monto": 20000,
+          "orden": 0,
+          "cheque": null,
+          "plan_id": null,
+          "recargo": 0,
+          "metadata": {},
+          "referencia": null,
+          "venta_numero": 2
+        },
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-pay3",
+          "cupon": null,
+          "medio": "Efectivo",
+          "monto": 20000,
+          "orden": 0,
+          "cheque": null,
+          "plan_id": null,
+          "recargo": 0,
+          "metadata": {},
+          "referencia": null,
+          "venta_numero": 3
+        },
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-pay12",
+          "cupon": null,
+          "medio": "Transferencia",
+          "monto": 10000,
+          "orden": 1,
+          "cheque": null,
+          "plan_id": null,
+          "recargo": 0,
+          "metadata": {
+            "acreditacion": "pendiente"
+          },
+          "referencia": null,
+          "venta_numero": 1
+        }
+      ],
+      "presupuestos": [
+        {
+          "fecha": "2026-10-10",
+          "estado": "convertido",
+          "numero": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-quote",
+          "metadata": {
+            "vendedor": "Preventista QA",
+            "vendedorId": "ddf06987-449d-4b03-89ff-374b8364adbc"
+          },
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "cliente_id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-client",
+          "pedido_numero": 3,
+          "fecha_vencimiento": null
+        }
+      ],
+      "notas_credito": [
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-nc",
+          "fecha": "2026-10-13",
+          "total": 10000,
+          "numero": "NC-QA",
+          "usuario": null,
+          "metadata": {
+            "medioReintegro": "Efectivo"
+          },
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "cliente_id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-client",
+          "observacion": null,
+          "pedido_numero": 1
+        }
+      ],
+      "pedidos_venta": [
+        {
+          "hora": null,
+          "etapa": "solicitado",
+          "fecha": "2026-10-11",
+          "flete": {},
+          "total": 30000,
+          "numero": 1,
+          "origen": null,
+          "encargo": {},
+          "entrega": {},
+          "obra_id": null,
+          "metadata": {},
+          "subtotal": 30000,
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "vendedor": "Preventista QA",
+          "descuento": 0,
+          "historial": {},
+          "cliente_id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-client",
+          "flete_monto": 0,
+          "vendedor_id": "ddf06987-449d-4b03-89ff-374b8364adbc",
+          "descuento_pct": 0,
+          "observaciones": null,
+          "fecha_recibido": null,
+          "fecha_entregado": null,
+          "sucursal_entrega": null,
+          "fecha_vencimiento": null,
+          "fecha_confirmacion": "2026-10-11",
+          "fecha_llegada_estimada": null
+        }
+      ],
+      "movimientos_caja": [
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-mc11",
+          "hora": null,
+          "tipo": "venta",
+          "canal": "pos",
+          "cupon": null,
+          "fecha": "2026-10-12",
+          "monto": 5000,
+          "plan_id": null,
+          "recargo": 0,
+          "usuario": null,
+          "metadata": {},
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "medio_pago": "Efectivo",
+          "referencia": null,
+          "acreditacion": null,
+          "pedido_numero": 1,
+          "pedido_venta_numero": null
+        },
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-mc12",
+          "hora": null,
+          "tipo": "venta",
+          "canal": "pos",
+          "cupon": null,
+          "fecha": "2026-10-12",
+          "monto": 10000,
+          "plan_id": null,
+          "recargo": 0,
+          "usuario": null,
+          "metadata": {},
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "medio_pago": "Transferencia",
+          "referencia": null,
+          "acreditacion": "pendiente",
+          "pedido_numero": 1,
+          "pedido_venta_numero": null
+        },
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-mc2",
+          "hora": null,
+          "tipo": "venta",
+          "canal": "pos",
+          "cupon": null,
+          "fecha": "2026-10-12",
+          "monto": 20000,
+          "plan_id": null,
+          "recargo": 0,
+          "usuario": null,
+          "metadata": {},
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "medio_pago": "Efectivo",
+          "referencia": null,
+          "acreditacion": null,
+          "pedido_numero": 2,
+          "pedido_venta_numero": null
+        },
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-mc3",
+          "hora": null,
+          "tipo": "venta",
+          "canal": "pos",
+          "cupon": null,
+          "fecha": "2026-10-12",
+          "monto": 20000,
+          "plan_id": null,
+          "recargo": 0,
+          "usuario": null,
+          "metadata": {},
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "medio_pago": "Efectivo",
+          "referencia": null,
+          "acreditacion": null,
+          "pedido_numero": 3,
+          "pedido_venta_numero": null
+        },
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-pv-mc",
+          "hora": null,
+          "tipo": "cobro_pedido",
+          "canal": "pedidos",
+          "cupon": null,
+          "fecha": "2026-10-12",
+          "monto": 5000,
+          "plan_id": null,
+          "recargo": 500,
+          "usuario": null,
+          "metadata": {},
+          "sucursal": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-branch",
+          "medio_pago": "Tarjeta",
+          "referencia": null,
+          "acreditacion": null,
+          "pedido_numero": null,
+          "pedido_venta_numero": 1
+        }
+      ],
+      "nota_credito_items": [
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-nc-line",
+          "orden": 0,
+          "codigo": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-product",
+          "precio": 20000,
+          "cantidad": 0.5,
+          "metadata": {
+            "idx": 0,
+            "ivaPct": 21
+          },
+          "notas_credit_id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-nc"
+        }
+      ],
+      "pedido_venta_items": [
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-pv-line",
+          "costo": 10000,
+          "orden": 0,
+          "codigo": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-product",
+          "nombre": "Material QA",
+          "precio": 30000,
+          "cantidad": 1,
+          "metadata": {
+            "ivaPct": 21
+          },
+          "pedido_numero": 1
+        }
+      ],
+      "pedido_venta_pagos": [
+        {
+          "id": "qa-performance-b58dba44-8735-4424-8473-db1dd335227a-pv-pay",
+          "hora": null,
+          "tipo": null,
+          "fecha": "2026-10-12",
+          "medio": "Tarjeta",
+          "monto": 5000,
+          "orden": 0,
+          "usuario": null,
+          "metadata": {},
+          "legacy_id": null,
+          "referencia": null,
+          "acreditacion": null,
+          "pedido_numero": 1
+        }
+      ]
+    },
+    "profiles": [
+      {
+        "id": "ddf06987-449d-4b03-89ff-374b8364adbc",
+        "nombre": "Preventista QA",
+        "rol_id": "preventista",
+        "comision_pos": 10,
+        "comision_pedidos": 20,
+        "activo": true,
+        "todas_sucursales": true,
+        "sucursales": [],
+        "email": "preventista1@example.invalid"
+      },
+      {
+        "id": "98850356-bc65-4334-b831-0025f8d3b2d4",
+        "nombre": "Preventista QA",
+        "rol_id": "preventista",
+        "comision_pos": 15,
+        "comision_pedidos": 5,
+        "activo": true,
+        "todas_sucursales": true,
+        "sucursales": [],
+        "email": "preventista2@example.invalid"
+      }
+    ],
+    "revision": 13,
+    "updated_at": "2026-10-15T19:14:06.452033+00:00"
+  },
+  "authorPreserved": true,
+  "businessUnchanged": true,
+  "cashierDidNotReplaceSeller": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@peuser/shared",
+  "private": true,
+  "version": "1.0.0",
+  "exports": {
+    "./*": "./src/*.ts",
+    "./react-renderer": "./src/react-renderer.tsx"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.90.0"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "html-react-parser": "^5.2.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}
